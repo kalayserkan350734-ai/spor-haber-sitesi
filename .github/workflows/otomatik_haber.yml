@@ -1,0 +1,36 @@
+name: 7-24 Spor Haber Ajani
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  haber-topla:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Indir
+        uses: actions/checkout@v4
+
+      - name: Python Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kutuphaneleri Yukle
+        run: pip install feedparser google-genai
+
+      - name: Yapay Zeka Haber Ajanini Calistir
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/haber_ajani.py
+
+      - name: Yeni Haberleri Sitede Yayinla
+        run: |
+          git config user.name "SporNabiz-Bot"
+          git config user.email "bot@spornabiz.local"
+          git add data/haberler.json
+          git diff --staged --quiet || git commit -m "Yeni spor haberleri eklendi"
+          git push

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SporNabız | Canlı Spor, Transfer ve Magazin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SPOR<span>NABIZ</span></h1>
+    <p>Süper Lig, Avrupa Ligleri, Alt Ligler, Transfer ve Spor Magazin</p>
+  </header>
+
+  <nav class="kategoriler" id="filtreBar">
+    <button class="kat-btn aktif" data-kat="Tümü">Tümü</button>
+    <button class="kat-btn" data-kat="Süper Lig">Süper Lig</button>
+    <button class="kat-btn" data-kat="Avrupa Ligleri">Avrupa Ligleri</button>
+    <button class="kat-btn" data-kat="Alt Ligler">Alt Ligler</button>
+    <button class="kat-btn" data-kat="Transfer">Transfer</button>
+    <button class="kat-btn" data-kat="Spor Magazin">Spor Magazin</button>
+  </nav>
+
+  <main>
+    <div class="haber-grid" id="haberListesi"></div>
+  </main>
+
+  <footer>
+    © 2026 SporNabız — Yapay Zeka Destekli 7/24 Spor Haber Portalı
+  </footer>
+
+  <script>
+    let tumHaberler = [];
+
+    function rozetSinifi(kat) {
+      if (kat === 'Süper Lig') return 'kat-super-lig';
+      if (kat === 'Avrupa Ligleri') return 'kat-avrupa';
+      if (kat === 'Alt Ligler') return 'kat-alt-ligler';
+      if (kat === 'Transfer') return 'kat-transfer';
+      return 'kat-magazin';
+    }
+
+    function haberleriGoster(seciliKategori) {
+      const alan = document.getElementById('haberListesi');
+      alan.innerHTML = '';
+      const filtreli = seciliKategori === 'Tümü'
+        ? tumHaberler
+        : tumHaberler.filter(h => h.kategori === seciliKategori);
+
+      if (filtreli.length === 0) {
+        alan.innerHTML = '<p style="color:#94a3b8;">Bu kategoride henüz haber bulunmuyor.</p>';
+        return;
+      }
+
+      filtreli.forEach(h => {
+        const kart = document.createElement('article');
+        kart.className = 'kart';
+        kart.innerHTML = `
+          <div>
+            <span class="rozet ${rozetSinifi(h.kategori)}">${h.kategori}</span>
+            <h2>${h.baslik}</h2>
+            <p>${h.ozet}</p>
+          </div>
+          <div class="kart-alt">
+            <span>${h.kaynak || 'SporNabız AI'}</span>
+            <span>${h.tarih}</span>
+          </div>
+        `;
+        alan.appendChild(kart);
+      });
+    }
+
+    fetch('data/haberler.json')
+      .then(res => res.json())
+      .then(data => {
+        tumHaberler = data;
+        haberleriGoster('Tümü');
+      });
+
+    document.querySelectorAll('.kat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kat-btn').forEach(b => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+        haberleriGoster(btn.dataset.kat);
+      });
+    });
+  </script>
+</body>
+</html>

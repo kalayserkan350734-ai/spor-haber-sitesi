@@ -1,0 +1,111 @@
+:root {
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+header {
+  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+  padding: 2rem 1rem;
+  text-align: center;
+  border-bottom: 3px solid var(--accent);
+}
+header h1 { font-size: 2.2rem; letter-spacing: -0.5px; }
+header h1 span { color: var(--accent); }
+header p { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+
+nav.kategoriler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #131c31;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #334155;
+}
+.kat-btn {
+  background: #1e293b;
+  color: var(--text);
+  border: 1px solid #334155;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.kat-btn:hover, .kat-btn.aktif {
+  background: var(--accent);
+  color: #022c22;
+  border-color: var(--accent);
+}
+
+main {
+  max-width: 1150px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.haber-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.kart {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.kart:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.rozet {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  width: fit-content;
+}
+.kat-super-lig { background: #ef4444; color: #fff; }
+.kat-avrupa { background: #3b82f6; color: #fff; }
+.kat-alt-ligler { background: #f59e0b; color: #111; }
+.kat-transfer { background: #10b981; color: #022c22; }
+.kat-magazin { background: #ec4899; color: #fff; }
+
+.kart h2 { font-size: 1.15rem; margin-bottom: 0.6rem; color: #f8fafc; }
+.kart p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1rem; }
+.kart-alt {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid #334155;
+  padding-top: 0.75rem;
+}
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid #1e293b;
+  margin-top: 3rem;
+}
