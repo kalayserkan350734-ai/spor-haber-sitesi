@@ -81,63 +81,7 @@
       <p>SKORX — çerikler açık küresel spor gündeminden derlenerek yapay zeka yorumcusu tarafından telif haklarına uygun ve özgün olarak yeniden yazılmaktadır.</p>
     </div>
   </footer>
-  <script>
-    let allNews = [], currentFilter = 'hepsi', heroIndex = 0;
-    async function loadNews() {
-      try {
-        const res = await fetch('data/haberler.json?t=' + Date.now());
-        const data = await res.json();
-        allNews = data.haberler || [];
-        document.getElementById('last-updated').textContent = 'Son Güncelleme: ' + (data.guncelleme || 'Canlı');
-        renderTicker(); renderHero(); renderNbaSpotlight(); renderGrid();
-      } catch (e) {
-        document.getElementById('news-grid').innerHTML = '<p>Haberler yüklenirken bir sorun oluştu.</p>';
-      }
-    }
-    function renderTicker() {
-      const track = document.getElementById('ticker-track');
-      if (!allNews.length) return;
-      const items = allNews.slice(0, 8).map(n => `<span><strong>[${n.kategori}]</strong> ${n.baslik}</span>`).join(' • ');
-      track.innerHTML = items + ' • ' + items;
-    }
-    function renderHero() {
-      const box = document.getElementById('hero-slider');
-      const featured = allNews.slice(0, 5);
-      if (!featured.length) return;
-      const item = featured[heroIndex % featured.length];
-      box.innerHTML = `<div class="hero-card" style="background-image: linear-gradient(to top, rgba(2,6,23,0.95) 15%, rgba(2,6,23,0.25) 75%), url('${item.gorsel}')"><div class="hero-content"><span class="pill" style="background:${item.renk}">${item.kategori}</span><span class="pill pill-outline">${item.etiket}</span><h1>${item.baslik}</h1><p>${item.spot}</p><div class="hero-comment">🎙️ <em>Yorumcu Notu:</em> ${item.yorum}</div><div class="hero-dots">${featured.map((_, i) => `<button class="${i === heroIndex ? 'active' : ''}" onclick="setHero(${i})">${i + 1}</button>`).join('')}</div></div></div>`;
-    }
-    window.setHero = function(i) { heroIndex = i; renderHero(); };
-    function createCard(n) {
-      return `<article class="news-card"><div class="card-img" style="background-image:url('${n.gorsel}')"><span class="pill" style="background:${n.renk}">${n.kategori}</span><span class="badge-tag">${n.etiket}</span></div><div class="card-body"><h3>${n.baslik}</h3><p class="spot">${n.spot}</p><div class="comment-box"><strong>🎙️ Yorumcu:</strong> ${n.yorum}</div><div class="card-footer"><span>⏱️ ${n.okuma_suresi || '2 dk'}</span><span>${n.tarih || ''}</span></div></div></article>`;
-    }
-    function renderNbaSpotlight() {
-      const nba = allNews.filter(n => n.slug === 'nba').slice(0, 3);
-      const el = document.getElementById('nba-cards'), section = document.getElementById('nba-spotlight');
-      if (!nba.length) { section.style.display = 'none'; return; }
-      section.style.display = 'block'; el.innerHTML = nba.map(createCard).join('');
-    }
-    function renderGrid() {
-      const filtered = currentFilter === 'hepsi' ? allNews : allNews.filter(n => n.slug === currentFilter);
-      document.getElementById('news-grid').innerHTML = filtered.length ? filtered.map(createCard).join('') : '<p>Bu kategoride henüz haber yok.</p>';
-    }
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active'); currentFilter = btn.dataset.slug; renderGrid();
-      });
-    });
-    const savedVote = localStorage.getItem('skorx_poll');
-    if (savedVote) document.getElementById('poll-status').textContent = 'Oyun kaydedildi! Teşekkürler 🏀';
-    document.querySelectorAll('#poll-options button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        localStorage.setItem('skorx_poll', btn.dataset.opt);
-        document.querySelectorAll('#poll-options button').forEach(b => b.classList.remove('voted'));
-        btn.classList.add('voted');
-        document.getElementById('poll-status').textContent = `Seçimin: ${btn.textContent} ✅`;
-      });
-    });
-    loadNews();
-  </script>
+  
+<script src="app.js?v=3"></script>
 </body>
 </html>
