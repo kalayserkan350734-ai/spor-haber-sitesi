@@ -12,7 +12,7 @@ jobs:
   guncelle:
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu ndir
+      - name: Depoyu Indir
         uses: actions/checkout@v4
 
       - name: Python Kur
@@ -20,18 +20,18 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Spor Haberlerini Tara ve Özgünleştir
+      - name: Spor Haberlerini Tara ve Ozgunlestir
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python ajan.py
+        run: python -u ajan.py
 
-      - name: Değişiklik Varsa Commit ve Push Yap
+      - name: Degisiklik Varsa Commit ve Push Yap
         run: |
           git config user.name "spor-ajani-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/haberler.json
           if git diff --staged --quiet; then
-            echo "Yeni haber değişikliği yok, commit atlanıyor."
+            echo "Yeni haber degisikligi yok, commit atlaniyor."
           else
             git commit -m "chore: 30dk otonom spor haberi ve yorum guncellemesi"
             git push origin main
