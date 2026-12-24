@@ -1,89 +1,143 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SporNabız | Canlı Spor, Transfer ve Magazin</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKORX | 7/24 Dünya & ABD Sporları, NBA Özel</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>SPOR<span>NABIZ</span></h1>
-    <p>Süper Lig, Avrupa Ligleri, Alt Ligler, Transfer ve Spor Magazin</p>
+  <div class="ticker-bar">
+    <div class="ticker-label">⚡ SON DAKKA</div>
+    <div class="ticker-track" id="ticker-track">
+      <span>NBA &amp; Dünya sporlarından en güncel özgün analizler yükleniyor...</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo-badge">SKOR<span>X</span></span>
+        <span class="tagline">7/24 Yapay Zeka Yorumlu Spor Merkezi</span>
+      </div>
+      <div class="header-meta" id="last-updated">Güncelleniyor...</div>
+    </div>
+    <nav class="cat-nav">
+      <div class="container nav-inner" id="category-filters">
+        <button class="filter-btn active" data-slug="hepsi">🔥 Tümü</button>
+        <button class="filter-btn" data-slug="nba">🏀 NBA &amp; Basketbol</button>
+        <button class="filter-btn" data-slug="nfl">🏈 NFL</button>
+        <button class="filter-btn" data-slug="mlb">⚾ MLB</button>
+        <button class="filter-btn" data-slug="nhl">🏒 NHL</button>
+        <button class="filter-btn" data-slug="futbol">⚽ Futbol</button>
+        <button class="filter-btn" data-slug="f1">🏎️ F1 &amp; Motor</button>
+        <button class="filter-btn" data-slug="tenis">🎾 Tenis</button>
+        <button class="filter-btn" data-slug="ufc">🥊 UFC &amp; MMA</button>
+      </div>
+    </nav>
   </header>
-
-  <nav class="kategoriler" id="filtreBar">
-    <button class="kat-btn aktif" data-kat="Tümü">Tümü</button>
-    <button class="kat-btn" data-kat="Süper Lig">Süper Lig</button>
-    <button class="kat-btn" data-kat="Avrupa Ligleri">Avrupa Ligleri</button>
-    <button class="kat-btn" data-kat="Alt Ligler">Alt Ligler</button>
-    <button class="kat-btn" data-kat="Transfer">Transfer</button>
-    <button class="kat-btn" data-kat="Spor Magazin">Spor Magazin</button>
-  </nav>
-
-  <main>
-    <div class="haber-grid" id="haberListesi"></div>
+  <main class="container">
+    <section class="hero-grid">
+      <div class="hero-slider" id="hero-slider">
+        <div class="hero-card loading">Manşetler yükleniyor...</div>
+      </div>
+      <aside class="side-widget">
+        <div class="widget-box poll-box">
+          <h3>📊 Günün Anketi</h3>
+          <p>Bu sezon NBA'de kim şampiyon olur?</p>
+          <div class="poll-options" id="poll-options">
+            <button data-opt="celtics">Boston Celtics</button>
+            <button data-opt="thunder">Oklahoma City Thunder</button>
+            <button data-opt="nuggets">Denver Nuggets</button>
+            <button data-opt="diger">Sürpriz Bir Takım</button>
+          </div>
+          <small id="poll-status">Oyunu kullan ve nabzı gör!</small>
+        </div>
+        <div class="widget-box nba-pulse">
+          <h3>🇺🇸 ABD Sporları Odağı</h3>
+          <ul>
+            <li><strong>NBA:</strong> Günlük maç özetleri &amp; yıldız analizleri</li>
+            <li><strong>NFL:</strong> Playoff yarışı &amp; haftanın hareketleri</li>
+            <li><strong>MLB / NHL:</strong> Sezon içi kritik gelişmeler</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+    <section class="nba-spotlight" id="nba-spotlight">
+      <div class="section-head">
+        <h2>🏀 NBA &amp; Basketbol Özel</h2>
+        <span class="badge-live">ÖNE ÇIKAN</span>
+      </div>
+      <div class="cards-grid nba-grid" id="nba-cards"></div>
+    </section>
+    <section class="all-news">
+      <div class="section-head">
+        <h2 id="news-section-title">🌍 Dünya Sporlarından Özgün Haberler &amp; Yorumlar</h2>
+      </div>
+      <div class="cards-grid" id="news-grid"></div>
+    </section>
   </main>
-
-  <footer>
-    © 2026 SporNabız — Yapay Zeka Destekli 7/24 Spor Haber Portalı
+  <footer class="site-footer">
+    <div class="container">
+      <p>SKORX — çerikler açık küresel spor gündeminden derlenerek yapay zeka yorumcusu tarafından telif haklarına uygun ve özgün olarak yeniden yazılmaktadır.</p>
+    </div>
   </footer>
-
   <script>
-    let tumHaberler = [];
-
-    function rozetSinifi(kat) {
-      if (kat === 'Süper Lig') return 'kat-super-lig';
-      if (kat === 'Avrupa Ligleri') return 'kat-avrupa';
-      if (kat === 'Alt Ligler') return 'kat-alt-ligler';
-      if (kat === 'Transfer') return 'kat-transfer';
-      return 'kat-magazin';
-    }
-
-    function haberleriGoster(seciliKategori) {
-      const alan = document.getElementById('haberListesi');
-      alan.innerHTML = '';
-      const filtreli = seciliKategori === 'Tümü'
-        ? tumHaberler
-        : tumHaberler.filter(h => h.kategori === seciliKategori);
-
-      if (filtreli.length === 0) {
-        alan.innerHTML = '<p style="color:#94a3b8;">Bu kategoride henüz haber bulunmuyor.</p>';
-        return;
+    let allNews = [], currentFilter = 'hepsi', heroIndex = 0;
+    async function loadNews() {
+      try {
+        const res = await fetch('data/haberler.json?t=' + Date.now());
+        const data = await res.json();
+        allNews = data.haberler || [];
+        document.getElementById('last-updated').textContent = 'Son Güncelleme: ' + (data.guncelleme || 'Canlı');
+        renderTicker(); renderHero(); renderNbaSpotlight(); renderGrid();
+      } catch (e) {
+        document.getElementById('news-grid').innerHTML = '<p>Haberler yüklenirken bir sorun oluştu.</p>';
       }
-
-      filtreli.forEach(h => {
-        const kart = document.createElement('article');
-        kart.className = 'kart';
-        kart.innerHTML = `
-          <div>
-            <span class="rozet ${rozetSinifi(h.kategori)}">${h.kategori}</span>
-            <h2>${h.baslik}</h2>
-            <p>${h.ozet}</p>
-          </div>
-          <div class="kart-alt">
-            <span>${h.kaynak || 'SporNabız AI'}</span>
-            <span>${h.tarih}</span>
-          </div>
-        `;
-        alan.appendChild(kart);
-      });
     }
-
-    fetch('data/haberler.json')
-      .then(res => res.json())
-      .then(data => {
-        tumHaberler = data;
-        haberleriGoster('Tümü');
-      });
-
-    document.querySelectorAll('.kat-btn').forEach(btn => {
+    function renderTicker() {
+      const track = document.getElementById('ticker-track');
+      if (!allNews.length) return;
+      const items = allNews.slice(0, 8).map(n => `<span><strong>[${n.kategori}]</strong> ${n.baslik}</span>`).join(' • ');
+      track.innerHTML = items + ' • ' + items;
+    }
+    function renderHero() {
+      const box = document.getElementById('hero-slider');
+      const featured = allNews.slice(0, 5);
+      if (!featured.length) return;
+      const item = featured[heroIndex % featured.length];
+      box.innerHTML = `<div class="hero-card" style="background-image: linear-gradient(to top, rgba(2,6,23,0.95) 15%, rgba(2,6,23,0.25) 75%), url('${item.gorsel}')"><div class="hero-content"><span class="pill" style="background:${item.renk}">${item.kategori}</span><span class="pill pill-outline">${item.etiket}</span><h1>${item.baslik}</h1><p>${item.spot}</p><div class="hero-comment">🎙️ <em>Yorumcu Notu:</em> ${item.yorum}</div><div class="hero-dots">${featured.map((_, i) => `<button class="${i === heroIndex ? 'active' : ''}" onclick="setHero(${i})">${i + 1}</button>`).join('')}</div></div></div>`;
+    }
+    window.setHero = function(i) { heroIndex = i; renderHero(); };
+    function createCard(n) {
+      return `<article class="news-card"><div class="card-img" style="background-image:url('${n.gorsel}')"><span class="pill" style="background:${n.renk}">${n.kategori}</span><span class="badge-tag">${n.etiket}</span></div><div class="card-body"><h3>${n.baslik}</h3><p class="spot">${n.spot}</p><div class="comment-box"><strong>🎙️ Yorumcu:</strong> ${n.yorum}</div><div class="card-footer"><span>⏱️ ${n.okuma_suresi || '2 dk'}</span><span>${n.tarih || ''}</span></div></div></article>`;
+    }
+    function renderNbaSpotlight() {
+      const nba = allNews.filter(n => n.slug === 'nba').slice(0, 3);
+      const el = document.getElementById('nba-cards'), section = document.getElementById('nba-spotlight');
+      if (!nba.length) { section.style.display = 'none'; return; }
+      section.style.display = 'block'; el.innerHTML = nba.map(createCard).join('');
+    }
+    function renderGrid() {
+      const filtered = currentFilter === 'hepsi' ? allNews : allNews.filter(n => n.slug === currentFilter);
+      document.getElementById('news-grid').innerHTML = filtered.length ? filtered.map(createCard).join('') : '<p>Bu kategoride henüz haber yok.</p>';
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.kat-btn').forEach(b => b.classList.remove('aktif'));
-        btn.classList.add('aktif');
-        haberleriGoster(btn.dataset.kat);
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); currentFilter = btn.dataset.slug; renderGrid();
       });
     });
+    const savedVote = localStorage.getItem('skorx_poll');
+    if (savedVote) document.getElementById('poll-status').textContent = 'Oyun kaydedildi! Teşekkürler 🏀';
+    document.querySelectorAll('#poll-options button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        localStorage.setItem('skorx_poll', btn.dataset.opt);
+        document.querySelectorAll('#poll-options button').forEach(b => b.classList.remove('voted'));
+        btn.classList.add('voted');
+        document.getElementById('poll-status').textContent = `Seçimin: ${btn.textContent} ✅`;
+      });
+    });
+    loadNews();
   </script>
 </body>
 </html>
