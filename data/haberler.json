@@ -1,26 +1,5 @@
-[
-  {
-    "id": "ornek-1",
-    "baslik": "Süper Lig'de Zirve Yarışı Kızışıyor: Kritik Hafta Başladı",
-    "ozet": "Haftanın en önemli karşılaşmaları öncesinde teknik direktörler taktiklerini belirledi. Tribünlerde kapalı gişe bekleniyor.",
-    "kategori": "Süper Lig",
-    "tarih": "2026-12-23 15:00",
-    "kaynak": "Editör"
-  },
-  {
-    "id": "ornek-2",
-    "baslik": "Avrupa Devleri Türk Yıldızın Peşinde: Transferde Sıcak Saatler",
-    "ozet": "Premier Lig ve Serie A ekiplerinin scoutları, genç yeteneği izlemek üzere hafta sonu stadyumda yerini alacak.",
-    "kategori": "Transfer",
-    "tarih": "2026-12-23 14:30",
-    "kaynak": "Editör"
-  },
-  {
-    "id": "ornek-3",
-    "baslik": "TFF 1. Lig ve Alt Liglerde Play-Off Hesapları Yeniden Yapılıyor",
-    "ozet": "Sezonun ikinci yarısına girilirken alt liglerde şampiyonluk ve küme düşme hattındaki puan farkları iyice azaldı.",
-    "kategori": "Alt Ligler",
-    "tarih": "2026-12-23 13:15",
-    "kaynak": "Editör"
-  }
-]
+{
+  "guncelleme": "24.12.2026 05:57 UTC",
+  "yeni_haber_sayisi": 0,
+  "haberler": []
+}
