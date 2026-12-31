@@ -1,6 +1,6 @@
 {
-  "guncelleme": "31.12.2026 23:27 UTC",
-  "yeni_haber_sayisi": 19,
+  "guncelleme": "31.12.2026 23:58 UTC",
+  "yeni_haber_sayisi": 2,
   "haberler": [
     {
       "id": 1,
@@ -37,6 +37,36 @@
       "kategori": "NBA & Basketbol",
       "slug": "nba",
       "renk": "#f97316",
+      "ham_baslik": "Sources: Porzingis to forgo nearly $20M in buyout; Green in limbo with Wizards",
+      "baslik": "Sources: Porzingis to forgo nearly $20M in buyout; Green in limbo with Wizards",
+      "spot": "Kristaps Porzingis is expected to forgo nearly $20 million in a Wizards buyout, sources told ESPN, while several contenders are monitoring Draymond Green's availability.",
+      "yorum": "NBA & Basketbol gündeminde tempo yükseliyor.",
+      "etiket": "DÜNYA SPOR",
+      "okuma_suresi": "2 dk",
+      "gorsel": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80",
+      "kaynak_link": "https://www.espn.com/nba/story/_/id/50933215/kristaps-porzingis-forgo-nearly-20m-buyout-wizards",
+      "tarih": "31.12.2026 23:58 UTC"
+    },
+    {
+      "id": 4,
+      "kategori": "NBA & Basketbol",
+      "slug": "nba",
+      "renk": "#f97316",
+      "ham_baslik": "'Forever grateful' Warriors plan to retire Green's No. 23",
+      "baslik": "'Forever grateful' Warriors plan to retire Green's No. 23",
+      "spot": "The Warriors will retire Draymond Green's No. 23 jersey, with majority owner Joe Lacob saying he's \"forever grateful for his contributions.\"",
+      "yorum": "NBA & Basketbol gündeminde tempo yükseliyor.",
+      "etiket": "DÜNYA SPOR",
+      "okuma_suresi": "2 dk",
+      "gorsel": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80",
+      "kaynak_link": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey",
+      "tarih": "31.12.2026 23:58 UTC"
+    },
+    {
+      "id": 5,
+      "kategori": "NBA & Basketbol",
+      "slug": "nba",
+      "renk": "#f97316",
       "ham_baslik": "Sources: Kushner, Iger sign Lakers purchase agreement for full $12.5 billion",
       "baslik": "Sources: Kushner, Iger sign Lakers purchase agreement for full $12.5 billion",
       "spot": "Businessmen Josh Kushner and Bob Iger have signed a definitive purchase agreement of the Lakers with outgoing owner Mark Walter, sources told ESPN.",
@@ -45,36 +75,6 @@
       "okuma_suresi": "2 dk",
       "gorsel": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80",
       "kaynak_link": "https://www.espn.com/nba/story/_/id/50930925/kushner-iger-sign-purchase-agreement-lakers",
-      "tarih": "31.12.2026 23:26 UTC"
-    },
-    {
-      "id": 4,
-      "kategori": "NBA & Basketbol",
-      "slug": "nba",
-      "renk": "#f97316",
-      "ham_baslik": "Sixers' Maxey defends response to flagrant foul against teammate",
-      "baslik": "Sixers' Maxey defends response to flagrant foul against teammate",
-      "spot": "Sixers guard Tyrese Maxey took to social media to defend himself after receiving criticism for a lack of response to Devin Booker's flagrant foul on VJ Edgecombe.",
-      "yorum": "NBA & Basketbol gündeminde tempo yükseliyor.",
-      "etiket": "DÜNYA SPOR",
-      "okuma_suresi": "2 dk",
-      "gorsel": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80",
-      "kaynak_link": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
-      "tarih": "31.12.2026 23:26 UTC"
-    },
-    {
-      "id": 5,
-      "kategori": "NBA & Basketbol",
-      "slug": "nba",
-      "renk": "#f97316",
-      "ham_baslik": "Sources: Warriors lose Podziemski for at least two weeks to oblique strain",
-      "baslik": "Sources: Warriors lose Podziemski for at least two weeks to oblique strain",
-      "spot": "The Golden State Warriors will be without starting guard Brandin Podziemski for at least two weeks because of an oblique strain, league sources told ESPN.",
-      "yorum": "NBA & Basketbol gündeminde tempo yükseliyor.",
-      "etiket": "DÜNYA SPOR",
-      "okuma_suresi": "2 dk",
-      "gorsel": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80",
-      "kaynak_link": "https://www.espn.com/nba/story/_/id/50932377/warriors-podziemski-two-weeks-oblique-strain",
       "tarih": "31.12.2026 23:26 UTC"
     },
     {
